@@ -1149,7 +1149,7 @@ function viewList(q){
     ageOk(p) &&
     (!s || [p.name, p.club, p.nationality, p.position, p.clubCountry].join(" ").toLowerCase().includes(s)));
   const order = { winter:0, summer:1, request:2 };
-  list.sort((a,b) => order[a.window] - order[b.window] || a.group.localeCompare(b.group) || a.name.localeCompare(b.name));
+  list.sort((a,b) => surnameKey(a.name).localeCompare(surnameKey(b.name), "en", { sensitivity:"base" }) || a.name.localeCompare(b.name));
 
   const titleParts = [];
   if (win !== "all") titleParts.push(WINDOWS[win].label);
@@ -1339,6 +1339,13 @@ function viewPlayer(id){
 }
 
 /* ---------- Render ---------- */
+// Sort key: surname first, keeping particles such as "De" or "El" with it (De Luca, El Behery).
+function surnameKey(name){
+  const w = name.trim().split(/\s+/);
+  let i = w.length - 1;
+  while (i > 1 && /^(de|del|della|di|da|du|el|al|van|von|der|le|la)$/i.test(w[i - 1])) i--;
+  return w.slice(i).join(" ") + " " + w.slice(0, i).join(" ");
+}
 /* ---------- Top tabs: Sisu Roster, Jan Window, Summer Window ---------- */
 function tabBar(parts, q){
   const active = parts[0] === "list" ? (q.win === "winter" ? "winter" : q.win === "summer" ? "summer" : (q.win ? "" : "roster")) : "";
