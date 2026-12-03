@@ -347,6 +347,7 @@ const PLAYERS = [
   ["Tin Antoljak","M","Croatia",null,"ST",2005,"2005-10-14","NK Vuteks-Sloga","Croatia","2026-06"],
   ["Sakura Leong","W","Australia","Australia U17","RW/LW",2009,"2009-05-25",null,null,null],
   ["Theo Mouithys","W","Australia","Australia U17","Centre Forward",2009,"2009-02-05",null,null,null],
+  ["Brooke Neary","W","New Zealand","New Zealand U20","GK",2007,"2007-10-14","Wellington Phoenix FC","New Zealand","2029-06"],
 ].map(r => ({
   name:r[0], gender:r[1], nationality:r[2], nationalTeam:r[3], position:r[4],
   birthYear:r[5], birthday:r[6], club:r[7], clubCountry:r[8], contractEnd:r[9],
@@ -357,6 +358,10 @@ const PLAYERS = [
    Source: Sisu player profiles 2026. Only what the profile states.
    ============================================================ */
 const PROFILES = {
+  "brooke-neary": { height:178, league:"A-League Women",
+    performance:[{ season:"2026/27", source:"Soccerdonna",
+      competitions:[{ comp:"A-League Women", apps:3, conceded:1, cleanSheets:2, mins:270 },{ comp:"FIFA U-20 Women's World Cup", apps:3, conceded:14, cleanSheets:0, mins:270 }] }],
+    history:["Wellington Phoenix FC · club debut 20 Apr 2025"] },
   "sophie-whitehouse": { foot:"Right",
     skills:["Consistent shot stopper","Commanding presence in the box","Composure under pressure","Long-range distribution"],
     history:["Lewes FC to Charlton Athletic · 24/25","Bristol City to Lewes FC · 22/23","Birmingham City to Bristol City · 21/22","Tottenham Hotspur to Birmingham City · 20/21","Santa Clara Broncos to Tottenham Hotspur · 20/21","Columbia Lions to Santa Clara Broncos · 19/20"] },
@@ -549,6 +554,7 @@ const PROFILES = {
    an empty bio is simply not shown.
    ============================================================ */
 const BIOS = {
+  "brooke-neary": "",
   "theo-mouithys": "",
   "sakura-leong": "",
   "sophie-whitehouse": "",
@@ -1230,8 +1236,8 @@ function performanceBlock(seasons){
   const one = pf => {
     const has = k => pf.competitions.some(c => c[k] !== undefined);
     const sum = k => pf.competitions.reduce((a, c) => a + (c[k] || 0), 0);
-    const cols = [["apps","Matches"],["starts","Starts"],["goals","Goals"],["assists","Assists"],["mins","Minutes"]].filter(([k]) => has(k));
-    const tiles = [["apps","Matches"],["goals","Goals"],["assists","Assists"],["mins","Minutes"]].filter(([k]) => has(k));
+    const cols = [["apps","Matches"],["starts","Starts"],["goals","Goals"],["assists","Assists"],["conceded","Goals conceded"],["cleanSheets","Clean sheets"],["mins","Minutes"]].filter(([k]) => has(k));
+    const tiles = [["apps","Matches"],["goals","Goals"],["assists","Assists"],["cleanSheets","Clean sheets"],["mins","Minutes"]].filter(([k]) => has(k));
     return `<div class="perf-season"><h4>${esc(pf.season)}</h4>
       <div class="phys-tiles">${tiles.map(([k, l]) => `<div class="phys-tile"><span>${l}</span><b>${sum(k).toLocaleString("en-GB")}</b></div>`).join("")}</div>
       <div class="phys-table"><table>
