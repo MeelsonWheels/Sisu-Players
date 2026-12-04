@@ -195,17 +195,23 @@
   .topnav .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
   .topnav-home{color:#fff;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
   .topnav-tabs{display:flex;gap:6px;flex-wrap:wrap}
-  .topnav-tab{display:inline-flex;align-items:center;gap:8px;color:#DCE3EE;text-decoration:none;font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
-  .topnav-tab span{font-size:11px;background:rgba(255,255,255,.12);border-radius:999px;padding:1px 7px}
-  .topnav-tab:hover{border-color:rgba(255,255,255,.5);color:#fff}
-  .topnav-tab[aria-current="page"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
-  .topnav-tab[aria-current="page"] span{background:rgba(20,36,59,.12)}
+  .topnav-tab{display:inline-flex;align-items:center;gap:9px;color:#fff;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:.01em;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);transition:.15s}
+  .topnav-tab span{font-size:12px;font-weight:700;background:rgba(244,212,80,.18);color:var(--yellow);border-radius:999px;padding:2px 8px}
+  .topnav-tab:hover{border-color:var(--yellow);background:rgba(255,255,255,.1)}
+  .topnav-tab[aria-current="page"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy);box-shadow:0 4px 14px rgba(244,212,80,.25)}
+  .topnav-tab[aria-current="page"] span{background:rgba(20,36,59,.15);color:var(--navy)}
+  /* Mandate players get their own colour so they read as a separate group. */
+  .topnav-tab.mandate{border-color:#3CC5B0;color:#7FE3D2}
+  .topnav-tab.mandate span{background:rgba(60,197,176,.2);color:#7FE3D2}
+  .topnav-tab.mandate:hover{border-color:#7FE3D2;background:rgba(60,197,176,.12)}
+  .topnav-tab.mandate[aria-current="page"]{background:#3CC5B0;border-color:#3CC5B0;color:var(--navy);box-shadow:0 4px 14px rgba(60,197,176,.3)}
+  .topnav-tab.mandate[aria-current="page"] span{background:rgba(20,36,59,.15);color:var(--navy)}
   @media (max-width:520px){
     .topnav-home{display:none}
     .topnav .wrap{padding-left:0;padding-right:0}
     .topnav-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
     .topnav-tabs::-webkit-scrollbar{display:none}
-    .topnav-tab{flex:none;padding:8px 12px;font-size:12px;white-space:nowrap}
+    .topnav-tab{flex:none;padding:9px 14px;font-size:13.5px;white-space:nowrap}
   }
   /* On phones the filters scroll away with the page instead of covering the list. */
   @media (max-width:760px){ .filters{position:static} }
@@ -1362,7 +1368,7 @@ function surnameKey(name){
 /* ---------- Top tabs: Sisu Roster, Jan Window, Summer Window ---------- */
 function tabBar(parts, q){
   const active = parts[0] === "list" ? (q.m === "1" ? "mandate" : q.win === "winter" ? "winter" : q.win === "summer" ? "summer" : (q.win ? "" : "roster")) : "";
-  const tab = (key, href, label, n) => `<a class="topnav-tab" href="${href}" aria-current="${active === key ? "page" : "false"}">${label}<span>${n}</span></a>`;
+  const tab = (key, href, label, n) => `<a class="topnav-tab${key === "mandate" ? " mandate" : ""}" href="${href}" aria-current="${active === key ? "page" : "false"}">${label}<span>${n}</span></a>`;
   return `<nav class="topnav" aria-label="Player lists"><div class="wrap">
     <a class="topnav-home" href="#/">Sisu Player List</a>
     <div class="topnav-tabs">
