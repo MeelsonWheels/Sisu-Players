@@ -166,7 +166,7 @@
   .perf-season + .perf-season{margin-top:20px}
   .perf-season h4{margin:0 0 8px;font-size:14px;font-weight:600}
   .phys-src{font-size:12px;color:var(--muted);margin:8px 0 0}
-  @media (max-width:520px){ .phys-tiles{grid-template-columns:1fr} }
+  @media (max-width:520px){ .phys-tiles{gap:6px} .phys-tile{padding:10px} .phys-tile span{font-size:9.5px;letter-spacing:.05em} .phys-tile b{font-size:18px} }
   .headline{margin:-4px 0 0;font-size:12.5px;font-weight:600;color:var(--navy-2);text-transform:uppercase;letter-spacing:.04em;line-height:1.35}
   .profile .side .side-headline{margin-top:14px;color:var(--yellow);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;line-height:1.4}
   .bio{margin:0;font-size:15px;line-height:1.65;max-width:68ch}
@@ -200,7 +200,15 @@
   .topnav-tab:hover{border-color:rgba(255,255,255,.5);color:#fff}
   .topnav-tab[aria-current="page"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
   .topnav-tab[aria-current="page"] span{background:rgba(20,36,59,.12)}
-  @media (max-width:520px){ .topnav-home{display:none} .topnav-tabs{width:100%} .topnav-tab{flex:1;justify-content:center;padding:8px 8px;font-size:12px} }
+  @media (max-width:520px){
+    .topnav-home{display:none}
+    .topnav .wrap{padding-left:0;padding-right:0}
+    .topnav-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .topnav-tabs::-webkit-scrollbar{display:none}
+    .topnav-tab{flex:none;padding:8px 12px;font-size:12px;white-space:nowrap}
+  }
+  /* On phones the filters scroll away with the page instead of covering the list. */
+  @media (max-width:760px){ .filters{position:static} }
   .modal-back{position:fixed;inset:0;background:rgba(20,36,59,.55);display:grid;place-items:center;z-index:50;padding:16px}
   .modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:26px;position:relative}
   .modal .eyebrow{color:var(--navy-2)}
