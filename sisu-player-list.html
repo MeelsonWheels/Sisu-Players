@@ -1117,7 +1117,7 @@ function viewHub(){
     <div class="hero-actions">
       <a class="btn solid" href="#/list?win=winter">Winter · Beginning of year ${ICON.arrow}</a>
       <a class="btn ghost" href="#/list?win=summer">Summer · Mid-year</a>
-      <a class="btn ghost" href="#/list">Full Sisu Roster</a>
+      ${SHOW_ROSTER ? `<a class="btn ghost" href="#/list">Full Sisu Roster</a>` : ""}
     </div>
   </div></header>
 
@@ -1359,14 +1359,16 @@ function surnameKey(name){
   while (i > 1 && /^(de|del|della|di|da|du|el|al|van|von|der|le|la)$/i.test(w[i - 1])) i--;
   return w.slice(i).join(" ") + " " + w.slice(0, i).join(" ");
 }
-/* ---------- Top tabs: Sisu Roster, Jan Window, Summer Window ---------- */
+/* ---------- Top tabs: Sisu Roster, Jan Window, Summer Window, Mandate Players ---------- */
+// Set to true to show the Sisu Roster tab and button again (hidden on Emelia's request, Dec 2026).
+const SHOW_ROSTER = false;
 function tabBar(parts, q){
   const active = parts[0] === "list" ? (q.m === "1" ? "mandate" : q.win === "winter" ? "winter" : q.win === "summer" ? "summer" : (q.win ? "" : "roster")) : "";
   const tab = (key, href, label, n) => `<a class="topnav-tab${key === "mandate" ? " mandate" : ""}" href="${href}" aria-current="${active === key ? "page" : "false"}">${label}<span>${n}</span></a>`;
   return `<nav class="topnav" aria-label="Player lists"><div class="wrap">
     <a class="topnav-home" href="#/">Sisu Player List</a>
     <div class="topnav-tabs">
-      ${tab("roster", "#/list", "Sisu Roster", PLAYERS.filter(p => !p.mandate).length)}
+      ${SHOW_ROSTER ? tab("roster", "#/list", "Sisu Roster", PLAYERS.filter(p => !p.mandate).length) : ""}
       ${tab("winter", "#/list?win=winter", "Jan Window", PLAYERS.filter(p => !p.mandate && p.window === "winter").length)}
       ${tab("summer", "#/list?win=summer", "Summer Window", PLAYERS.filter(p => !p.mandate && p.window === "summer").length)}
       ${tab("mandate", "#/list?m=1", "Mandate Players", PLAYERS.filter(p => p.mandate).length)}
