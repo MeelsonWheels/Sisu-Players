@@ -201,11 +201,11 @@
   .topnav-tab[aria-current="page"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy);box-shadow:0 4px 14px rgba(244,212,80,.25)}
   .topnav-tab[aria-current="page"] span{background:rgba(20,36,59,.15);color:var(--navy)}
   /* Mandate players get their own colour so they read as a separate group. */
-  .topnav-tab.mandate{border-color:#8A95A6;color:#C9D1DC;background:rgba(201,209,220,.06)}
-  .topnav-tab.mandate span{background:rgba(201,209,220,.16);color:#C9D1DC}
-  .topnav-tab.mandate:hover{border-color:#C9D1DC;background:rgba(201,209,220,.12)}
-  .topnav-tab.mandate[aria-current="page"]{background:#C9D1DC;border-color:#C9D1DC;color:var(--navy);box-shadow:0 4px 14px rgba(201,209,220,.25)}
-  .topnav-tab.mandate[aria-current="page"] span{background:rgba(20,36,59,.15);color:var(--navy)}
+  .topnav-tab.mandate{background:#000;border-color:rgba(255,255,255,.35);color:#fff}
+  .topnav-tab.mandate span{background:rgba(255,255,255,.16);color:#fff}
+  .topnav-tab.mandate:hover{border-color:#fff;background:#000}
+  .topnav-tab.mandate[aria-current="page"]{background:#000;border-color:#fff;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)}
+  .topnav-tab.mandate[aria-current="page"] span{background:#fff;color:#000}
   @media (max-width:520px){
     .topnav-home{display:none}
     .topnav .wrap{padding-left:0;padding-right:0}
