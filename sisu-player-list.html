@@ -307,7 +307,7 @@ const PLAYERS = [
   ["Lizzie Anton","W","New Zealand","New Zealand","CB",1998,"1998-12-12","Canberra United","Australia","free"],
   ["Kate Taylor","W","New Zealand","New Zealand","CB",2003,"2003-10-21","Free agent (last club: Dijon FCO)","France","free"],
   ["Rafanny Mendoza","W","Venezuela","Venezuela","CB",1996,"1996-11-05","Swieqi United","Malta",null],
-  ["Ruby Cuthbert","W","Australia","Australia U17","CB",2007,"2007-03-06","Brisbane Roar","Australia","2026-06"],
+  ["Ruby Cuthbert","W","Australia","Australia U17","CB",2007,"2007-03-06","Brisbane Roar","Australia","2027-05"],
   ["Susan Duah","W","Ghana","Ghana","CB",2002,"2002-02-03","Tigres UANL","Mexico",null],
   ["Elisha N'Dow","W","England",null,"CB",1996,"1996-10-13","Charlton Athletic","England",null],
   ["Madison Ayson","W","USA","USA","CB",2001,null,"Sydney FC","Australia",null],
@@ -329,7 +329,7 @@ const PLAYERS = [
   ["Jacqui Hand","W","England / New Zealand","New Zealand","Winger / Second Striker",1999,"1999-02-19","FC Basel","Switzerland",null],
   ["Brooke Nunn","W","England / Nigeria",null,"Striker",1993,"1993-02-04","Wellington Phoenix","New Zealand",null],
   ["Tiana Fuller","W","Australia",null,"Centre Forward",2008,"2008-07-28","Central Coast Mariners","Australia",null],
-  ["Emma Main","W","New Zealand",null,"Centre Forward / Winger",1999,"1999-10-19","Wellington Phoenix","New Zealand",null],
+  ["Emma Main","W","New Zealand",null,"Centre Forward / Winger",1999,"1999-10-19","Wellington Phoenix","New Zealand","2027-05"],
   ["Kyra Carusa","W","USA / Ireland",null,"Centre Forward",1995,"1995-11-14","HB Køge","Denmark",null],
   ["Elliana Martin","W","England",null,"WF/AM",2006,"2006-12-08","Norwich City","England",null],
   ["Suha Hirani","W","Pakistan","Pakistan","AM/DM",1997,"1997-07-21","Karachi City FC","Pakistan",null],
@@ -894,12 +894,15 @@ const JANUARY_2027 = {
 /* Mandate players: Sisu holds a mandate to place them but does not represent them.
    They appear only on the Mandate Players tab, not on the Sisu Roster or in a window. */
 const MANDATE = { "chloe-lincoln":true, "melina-ayres":true };
-/* Players Sisu has put forward for the Summer 2027 window. */
+/* Summer 2027: any contract ending after January and before July 2027 (Feb–Jun),
+   plus anyone added here by hand. Jan Window players stay in the Jan Window. */
 const SUMMER_2027 = { "amanda-brunholt":false, "victoria-kalaberova":false, "sabitra-bhandari":false, "jordan-lauton":false };
 // Everyone else is on the Sisu Roster only, with no window badge.
 function windowOf(p){
   if (p.id in JANUARY_2027) return "winter";
   if (p.id in SUMMER_2027) return "summer";
+  const c = p.contractEnd;
+  if (c && /^2027-0[2-6]$/.test(c)) return "summer";
   return "request";
 }
 
