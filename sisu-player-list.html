@@ -9,7 +9,7 @@
 <meta property="og:description" content="Sisu-represented players available for the Winter and Summer 2027 transfer windows.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
   :root{
     --navy:#14243B; --navy-2:#00366B; --yellow:#F4D450;
@@ -18,7 +18,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{font-family:Poppins,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+  /* Sisu brand: Bank Gothic for titles, Montserrat for everything else.
+     Bank Gothic shows only where a device has it installed and active; everyone else sees Orbitron Bold,
+     the closest free match, until Sisu has a Bank Gothic web-font licence to host here. */
+  :root{ --title-font:"Bank Gothic","BankGothic Md BT","BankGothic Lt BT",Orbitron,Montserrat,Arial,sans-serif; }
+  h1,h2,h3{font-family:var(--title-font);font-weight:700;letter-spacing:.01em}
+  body{font-family:Montserrat,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   button{font:inherit;cursor:pointer}
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -155,9 +160,9 @@
   .radar .ra{stroke:var(--line);stroke-width:1}
   .radar .rp{fill:rgba(0,54,107,.18);stroke:var(--navy-2);stroke-width:2}
   .radar .rd{fill:var(--yellow);stroke:var(--navy);stroke-width:1.5}
-  .radar .rl{font-size:13px;fill:var(--muted);font-family:Poppins,Arial,sans-serif}
+  .radar .rl{font-size:13px;fill:var(--muted);font-family:Montserrat,Arial,sans-serif}
   .radar .rv{font-weight:700;fill:var(--navy);font-size:14px}
-  .radar .rs{font-size:9.5px;fill:#9AA5B5;font-family:Poppins,Arial,sans-serif}
+  .radar .rs{font-size:9.5px;fill:#9AA5B5;font-family:Montserrat,Arial,sans-serif}
   .mp-head{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
   .mp-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
   .mp-row:last-child{border-bottom:0}
