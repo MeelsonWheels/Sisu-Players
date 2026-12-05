@@ -203,12 +203,23 @@
   @media (max-width:520px){
     .topnav-home{display:none}
     .topnav .wrap{padding-left:0;padding-right:0}
-    .topnav-tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-    .topnav-tabs::-webkit-scrollbar{display:none}
-    .topnav-tab{flex:none;padding:9px 14px;font-size:13.5px;white-space:nowrap}
+    .topnav-tabs{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px}
+    .topnav-tab{justify-content:center;padding:9px 8px;font-size:13px;white-space:nowrap;gap:6px}
   }
   /* On phones the filters scroll away with the page instead of covering the list. */
-  @media (max-width:760px){ .filters{position:static} }
+  .ftoggle{display:none}
+  @media (max-width:760px){
+    .filters{position:static}
+    .filters .wrap{gap:10px 14px}
+    .ftoggle{display:inline-flex;align-items:center;gap:8px;order:-1;font:inherit;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);background:#fff;border:1.5px solid var(--navy);border-radius:999px;padding:9px 16px;cursor:pointer}
+    .ftoggle span{background:var(--yellow);border-radius:999px;padding:1px 8px;font-size:12px}
+    .filters .search{order:-1;flex:1;min-width:0}
+    .filters:not(.open) .fgroup{display:none}
+    .filters.open .ftoggle{background:var(--navy);color:#fff}
+    .card .top{min-height:0;padding:14px 16px}
+    .card .body{padding:14px 16px 16px;gap:8px}
+    .cards{gap:12px}
+  }
   .modal-back{position:fixed;inset:0;background:rgba(20,36,59,.55);display:grid;place-items:center;z-index:50;padding:16px}
   .modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:26px;position:relative}
   .modal .eyebrow{color:var(--navy-2)}
@@ -894,16 +905,22 @@ const JANUARY_2027 = {
 /* Mandate players: Sisu holds a mandate to place them but does not represent them.
    They appear only on the Mandate Players tab, not on the Sisu Roster or in a window. */
 const MANDATE = { "chloe-lincoln":true, "melina-ayres":true };
-/* Summer 2027: any contract ending after January and before July 2027 (Feb–Jun),
-   plus anyone added here by hand. Jan Window players stay in the Jan Window. */
-const SUMMER_2027 = { "amanda-brunholt":false, "victoria-kalaberova":false, "sabitra-bhandari":false, "jordan-lauton":false, "lucy-fitzgerald":false, "elisha-n-dow":false, "chloe-mustaki":false, "monique-robinson":false };
-// Everyone else is on the Sisu Roster only, with no window badge.
+/* Summer 2027 (Emelia, Dec 2026): most players are out of contract in the summer if not in January.
+   So everyone who is not in the Jan Window goes in the Summer Window, and Jan Window players who are
+   still under contract appear in both. NOT_SUMMER lists the exceptions; contracts ending July 2027
+   or later are left out automatically. */
+const NOT_SUMMER = { "chloe-mustaki":true };
 function windowOf(p){
   if (p.id in JANUARY_2027) return "winter";
-  if (p.id in SUMMER_2027) return "summer";
+  if (p.id in NOT_SUMMER) return "request";
   const c = p.contractEnd;
-  if (c && /^2027-0[2-6]$/.test(c)) return "summer";
-  return "request";
+  if (c && /^\d{4}-\d{2}$/.test(c) && c >= "2027-07") return "request";
+  return "summer";
+}
+function windowsOf(p){
+  const w = [p.window];
+  if (p.window === "winter" && p.underContract && !(p.id in NOT_SUMMER)) w.push("summer");
+  return w.filter(x => x !== "request");
 }
 
 /* ---------- Positions ---------- */
@@ -968,7 +985,7 @@ function ageBounds(p){
 
 /* ---------- Helpers ---------- */
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
-PLAYERS.forEach(p => { p.id = slug(p.name); p.mandate = MANDATE[p.id] === true; p.underContract = JANUARY_2027[p.id] === true; p.window = windowOf(p); p.group = groupOf(p.position); p.groups = groupsOf(p.position); p.profile = PROFILES[p.id] || {}; p.bio = BIOS[p.id] || ""; p.match = MATCH_STATS[p.id] || null; p.regions = regionsOf(p); });
+PLAYERS.forEach(p => { p.id = slug(p.name); p.mandate = MANDATE[p.id] === true; p.underContract = JANUARY_2027[p.id] === true; p.window = windowOf(p); p.windows = windowsOf(p); p.group = groupOf(p.position); p.groups = groupsOf(p.position); p.profile = PROFILES[p.id] || {}; p.bio = BIOS[p.id] || ""; p.match = MATCH_STATS[p.id] || null; p.regions = regionsOf(p); });
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0,2).join("").toUpperCase();
 function age(p){
@@ -1099,7 +1116,7 @@ function viewHub(){
     const w = WINDOWS[k];
     return `<a class="tile ${feature ? "feature" : ""}" href="#/list?win=${k}">
       <div><div class="eyebrow">Transfer window</div><h3>${esc(w.label)}</h3></div>
-      <div class="foot"><span class="count">${count(p => p.window === k)}</span><span class="go">View players ${ICON.arrow}</span></div>
+      <div class="foot"><span class="count">${count(p => p.windows.includes(k))}</span><span class="go">View players ${ICON.arrow}</span></div>
     </a>`;
   };
   const posRow = g => `<div class="gender-row">
@@ -1161,7 +1178,7 @@ function viewList(q){
     p.mandate === mandateView &&
     (g === "all" || p.gender === g) &&
     (pos === "all" || p.groups.includes(pos)) &&
-    (win === "all" || p.window === win) &&
+    (win === "all" || p.windows.includes(win)) &&
     (reg === "all" || p.regions.includes(reg)) &&
     ageOk(p) &&
     (!s || [p.name, p.club, p.nationality, p.position, p.clubCountry].join(" ").toLowerCase().includes(s)));
@@ -1174,6 +1191,7 @@ function viewList(q){
   const sub = [g === "W" ? "Women" : g === "M" ? "Men" : "Men & women", win !== "all" ? WINDOWS[win].short : "All windows"].join(" · ");
   const blurb = q.m === "1" ? "Players Sisu Sports Management holds a mandate to place." : win !== "all" ? WINDOWS[win].blurb : "Every player represented by Sisu Sports Management.";
 
+  const nActive = [g, pos, win, reg].filter(v => v !== "all").length + (q.amin ? 1 : 0) + (q.amax ? 1 : 0);
   const chips = (name, cur, opts) => `<div class="fgroup"><label>${name}</label>${
     opts.map(([v, l]) => `<button class="chip" data-f="${name.toLowerCase()}" data-v="${v}" aria-pressed="${cur === v}">${l}</button>`).join("")}</div>`;
 
@@ -1184,7 +1202,8 @@ function viewList(q){
     <h1>${esc(heading)}</h1>
     <p class="lead">${esc(blurb)}</p>
   </div></header>
-  <div class="filters"><div class="wrap">
+  <div class="filters${filtersOpen ? " open" : ""}"><div class="wrap">
+    <button type="button" class="ftoggle" aria-expanded="${filtersOpen}">Filters${nActive ? ` <span>${nActive}</span>` : ""}</button>
     ${chips("Team", g, [["all","All"],["W","Women"],["M","Men"]])}
     ${chips("Position", pos, [["all","All"],["gk","GK"],["def","DEF"],["mid","MID"],["fwd","FWD"]])}
     ${chips("Window", win, [["all","All"],["winter","Winter"],["summer","Summer"]])}
@@ -1320,7 +1339,7 @@ function viewPlayer(id){
     ["League", p.profile.league],
     ["Club country", p.clubCountry],
     ["Club contract ends", fmtContract(p)],
-    ["Availability", p.mandate ? "Mandate player" : w.label + (p.underContract ? " · under contract" : "")],
+    ["Availability", p.mandate ? "Mandate player" : w.label + (p.underContract ? " · under contract" : "") + (p.windows.length > 1 ? " · also in the Summer window" : "")],
     ["Top speed", p.profile.topSpeed],
   ];
   const related = PLAYERS.filter(x => x.id !== p.id && x.gender === p.gender && x.groups.includes(p.group)).slice(0, 3);
@@ -1363,9 +1382,9 @@ function surnameKey(name){
   while (i > 1 && /^(de|del|della|di|da|du|el|al|van|von|der|le|la)$/i.test(w[i - 1])) i--;
   return w.slice(i).join(" ") + " " + w.slice(0, i).join(" ");
 }
-/* ---------- Top tabs: Sisu Roster, Jan Window, Summer Window, Mandate Players ---------- */
+/* ---------- Top tabs: Sisu Roster, Mandate Players, Jan Window, Summer Window ---------- */
 // Set to true to show the Sisu Roster tab and button again (hidden on Emelia's request, Dec 2026).
-const SHOW_ROSTER = false;
+const SHOW_ROSTER = true;
 function tabBar(parts, q){
   const active = parts[0] === "list" ? (q.m === "1" ? "mandate" : q.win === "winter" ? "winter" : q.win === "summer" ? "summer" : (q.win ? "" : "roster")) : "";
   const tab = (key, href, label, n) => `<a class="topnav-tab${key === "mandate" ? " mandate" : ""}" href="${href}" aria-current="${active === key ? "page" : "false"}">${label}<span>${n}</span></a>`;
@@ -1373,11 +1392,12 @@ function tabBar(parts, q){
     <a class="topnav-home" href="#/">Sisu Player List</a>
     <div class="topnav-tabs">
       ${SHOW_ROSTER ? tab("roster", "#/list", "Sisu Roster", PLAYERS.filter(p => !p.mandate).length) : ""}
-      ${tab("winter", "#/list?win=winter", "Jan Window", PLAYERS.filter(p => !p.mandate && p.window === "winter").length)}
-      ${tab("summer", "#/list?win=summer", "Summer Window", PLAYERS.filter(p => !p.mandate && p.window === "summer").length)}
       ${tab("mandate", "#/list?m=1", "Mandate Players", PLAYERS.filter(p => p.mandate).length)}
+      ${tab("winter", "#/list?win=winter", "Jan Window", PLAYERS.filter(p => !p.mandate && p.windows.includes("winter")).length)}
+      ${tab("summer", "#/list?win=summer", "Summer Window", PLAYERS.filter(p => !p.mandate && p.windows.includes("summer")).length)}
     </div></div></nav>`;
 }
+let filtersOpen = false; // mobile only: filters panel shown or folded away
 function render(keepScroll){
   const { parts, q } = parseHash();
   if (keepScroll !== true) track(parts[0] === "player" ? "player" : parts[0] === "list" ? "list" : "home", parts[1]);
@@ -1386,6 +1406,12 @@ function render(keepScroll){
   app.innerHTML = tabBar(parts, q) + view;
 
   if (parts[0] === "list"){
+    const ft = app.querySelector(".ftoggle");
+    if (ft) ft.addEventListener("click", () => {
+      filtersOpen = !filtersOpen;
+      app.querySelector(".filters").classList.toggle("open", filtersOpen);
+      ft.setAttribute("aria-expanded", filtersOpen);
+    });
     app.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
       const key = { team:"g", position:"pos", window:"win" }[b.dataset.f];
       go(["list"], { ...q, [key]: b.dataset.v });
