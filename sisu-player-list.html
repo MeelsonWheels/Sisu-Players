@@ -908,7 +908,7 @@ const MANDATE = { "chloe-lincoln":true, "melina-ayres":true };
 /* Summer 2027 (Emelia, Dec 2026): most players are out of contract in the summer if not in January.
    So everyone who is not in the Jan Window goes in the Summer Window, and Jan Window players who are
    still under contract appear in both. NOT_SUMMER lists the exceptions. */
-const NOT_SUMMER = { "chloe-mustaki":true };
+const NOT_SUMMER = { "chloe-mustaki":true, "brandt-bronico":true, "yosuke-hanya":true, "brooke-neary":true };
 function windowOf(p){
   if (p.id in JANUARY_2027) return "winter";
   if (p.id in NOT_SUMMER) return "request";
